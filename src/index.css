@@ -1,0 +1,300 @@
+/* Fonts: Rely on system stack for instant load and offline compliance */
+
+:root {
+  --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Default (Dark) Theme Variables */
+  --bg-main: #0f0f12;
+  --bg-gradient-start: #1a1a2e;
+  --bg-gradient-end: #16213e;
+
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0b0;
+
+  --accent-color: #4cc9f0;
+  --accent-glow: rgba(76, 201, 240, 0.4);
+
+  /* Logo (značka W) – přechod */
+  --brand-1: #7dd3fc;
+  --brand-2: #38bdf8;
+  --brand-3: #0284c7;
+
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --bg-card: rgba(255, 255, 255, 0.05);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --card-hover: rgba(255, 255, 255, 0.08);
+
+  /* Browser Mode Tokens (Dark) */
+  --btn-subtle-bg: rgba(255, 255, 255, 0.05);
+  --btn-subtle-hover: rgba(255, 255, 255, 0.1);
+  --canvas-bg: #121216;
+  --filmstrip-bg: #09090c;
+  --preview-bg: #0d0d11;
+  --panel-bg: #141418;
+  --active-border: rgba(255, 255, 255, 0.9);
+  --active-glow: 0 0 0 1px rgba(255, 255, 255, 0.6), 0 0 14px rgba(255, 255, 255, 0.25);
+  --badge-bg: rgba(255, 255, 255, 0.04);
+  --badge-active-bg: rgba(255, 255, 255, 0.18);
+  --badge-active-text: #ffffff;
+  --path-box-bg: rgba(0, 0, 0, 0.35);
+
+  --success-color: #4ade80;
+  --error-color: #f87171;
+
+  /* Dimensions */
+  --header-height: 48px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+/* Light Theme Overrides */
+[data-theme='light'] {
+  --bg-main: #f8f9fa;
+  --bg-gradient-start: #ffffff;
+  --bg-gradient-end: #e9ecef;
+
+  --text-primary: #1a1a2e;
+  --text-secondary: #6c757d;
+
+  --accent-color: #007bff;
+  --accent-glow: rgba(0, 123, 255, 0.2);
+
+  --brand-1: #38bdf8;
+  --brand-2: #0284c7;
+  --brand-3: #0369a1;
+
+  --card-bg: #ffffff;
+  --bg-card: #ffffff;
+  --card-border: rgba(0, 0, 0, 0.1);
+  --card-hover: rgba(0, 0, 0, 0.04);
+
+  /* Browser Mode Tokens (Light) */
+  --btn-subtle-bg: rgba(0, 0, 0, 0.05);
+  --btn-subtle-hover: rgba(0, 0, 0, 0.09);
+  --canvas-bg: #eaedf0;
+  --filmstrip-bg: #e2e6ea;
+  --preview-bg: #edf0f3;
+  --panel-bg: #ffffff;
+  --active-border: #007bff;
+  --active-glow: 0 0 0 2px rgba(0, 123, 255, 0.4), 0 0 12px rgba(0, 123, 255, 0.25);
+  --badge-bg: rgba(0, 0, 0, 0.05);
+  --badge-active-bg: #007bff;
+  --badge-active-text: #ffffff;
+  --path-box-bg: rgba(0, 0, 0, 0.04);
+
+  --success-color: #28a745;
+  --error-color: #dc3545;
+}
+
+@keyframes subfoldersFadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes exportLoadingLine {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(280%);
+  }
+}
+
+.export-loading-line {
+  animation: exportLoadingLine 1.4s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes exportPulseGlow {
+  0%, 100% {
+    box-shadow: 0 4px 14px var(--accent-glow);
+  }
+  50% {
+    box-shadow: 0 4px 22px rgba(var(--accent-rgb, 58, 134, 255), 0.75);
+  }
+}
+
+.export-btn-converting {
+  animation: exportPulseGlow 2s infinite ease-in-out;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  /* App-like feel */
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-family);
+  background: radial-gradient(circle at 50% 10%, var(--bg-gradient-start), var(--bg-main) 80%);
+  color: var(--text-primary);
+  min-height: 100vh;
+  width: 100vw;
+  overflow-x: hidden;
+  font-size: 14px;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+[data-theme='light'] ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+[data-theme='light'] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Utilities */
+.glass-panel {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.text-accent {
+  color: var(--accent-color);
+}
+
+.icon-btn-round {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.icon-btn-round:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+.icon-btn-round:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Layout */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  /* Fixed height */
+  overflow: hidden;
+  /* Prevent body scroll */
+}
+
+.main-content {
+  flex: 1;
+  padding: 20px;
+  overflow: hidden;
+  /* Prevent spillover */
+  height: 100%;
+}
+
+.layout-grid {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 20px;
+  height: 100%;
+  /* Fill main content */
+  align-items: stretch;
+}
+
+.left-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.left-panel-scroll {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-right: 4px;
+}
+
+.left-panel-footer {
+  flex-shrink: 0;
+  padding-top: 14px;
+  z-index: 10;
+}
+
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.file-list-placeholder {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+}
+
+/* Zero-latency high-performance splitter resizing state */
+body.is-resizing,
+body.is-resizing * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+/* Ensure smooth hardware acceleration on resizable panels */
+.queue-panel-container,
+.preview-container,
+.folder-tree-panel-container {
+  will-change: width, height;
+}
+
+/* Modal cards that scroll when taller than the window: children keep their natural height
+   (otherwise inner scroll lists could be squeezed to zero by the flex column). */
+.wp-modal-scroll > * {
+  flex-shrink: 0;
+}

@@ -1,0 +1,78 @@
+WebPsize – zdrojový kód / source code
+Copyright © 2026 David Kopal (https://dakop.cz). Všechna práva vyhrazena. All rights reserved.
+
+=== ČESKY ===
+
+Ahoj,
+
+WebPsize dělám sám a ve volném čase. Kód jsem zveřejnil proto, abyste si mohli
+sami ověřit, co aplikace dělá: že fotky zpracovává jen ve vašem počítači
+a nikam nic neposílá. Klidně si ho pročtěte.
+
+Prosím ale o férovost. Kód není volně k použití, a proto bez mého souhlasu:
+
+  - ho nekopírujte a nezveřejňujte jinde,
+  - ho neupravujte a nevydávejte upravené verze,
+  - nevydávejte aplikaci ani její části za své,
+  - ho nepoužívejte ve svých aplikacích, službách nebo produktech
+    a neprodávejte ho ani jinak nešiřte.
+
+Co můžete:
+
+  - kód číst a zkoumat,
+  - kvůli ověření si ho sestavit a spustit na vlastním počítači
+    (takovou verzi ale nikomu nedávejte),
+  - zdarma používat samotnou aplikaci WebPsize staženou z https://webpsize.eu
+    nebo z tohoto repozitáře.
+
+Název WebPsize, logo a ikona aplikace patří mně a bez souhlasu je nepoužívejte.
+
+Kód je poskytnut tak, jak je, bez záruk. Za škody vzniklé jeho použitím
+neodpovídám.
+
+Máte nápad na spolupráci nebo chcete kód k něčemu použít? Napište mi přes
+formulář https://forms.gle/XDEfeMZXMDMqc1k28 a domluvíme se.
+
+Děkuji, že respektujete moji práci.
+David Kopal
+
+=== ENGLISH ===
+
+Hi,
+
+I build WebPsize on my own, in my free time. I published the code so that you
+can check for yourself what the app does: it processes your photos only on your
+computer and sends nothing anywhere. Feel free to read it.
+
+But please play fair. The code is not free to use, so without my permission:
+
+  - do not copy it or publish it elsewhere,
+  - do not modify it or release modified versions,
+  - do not present the app or any part of it as your own,
+  - do not use it in your own apps, services or products,
+    and do not sell or otherwise distribute it.
+
+What you can do:
+
+  - read and study the code,
+  - build and run it on your own computer to verify it
+    (but do not give that build to anyone),
+  - use the WebPsize app itself for free, downloaded from https://webpsize.eu
+    or from this repository.
+
+The WebPsize name, logo and app icon belong to me; please do not use them
+without my permission.
+
+The code is provided as is, without any warranty. I am not liable for any
+damage arising from its use.
+
+Have an idea for a collaboration, or want to use the code for something?
+Write to me via the form https://forms.gle/XDEfeMZXMDMqc1k28 and we can talk.
+
+Thank you for respecting my work.
+David Kopal
+
+---
+In case of any discrepancy between the language versions, the Czech version
+prevails. GitHub may create copies (forks) of public repositories under its own
+Terms of Service; such copies do not grant any of the rights above.

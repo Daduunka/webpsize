@@ -1,0 +1,136 @@
+{
+  "main": "electron/main.cjs",
+  "name": "webpsize",
+  "private": true,
+  "version": "1.4.5",
+  "author": {
+    "name": "David Kopal",
+    "url": "https://dakop.cz"
+  },
+  "homepage": "https://dakop.cz",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"vite\" \"npm run electron\"",
+    "electron": "wait-on tcp:5173 && cross-env NODE_ENV=development electron .",
+    "build": "vite build && electron-builder",
+    "build:win": "vite build && electron-builder --win --x64",
+    "build:mac-silicon": "vite build && electron-builder --mac --arm64",
+    "build:mac-intel": "vite build && electron-builder --mac --x64",
+    "build:mac-universal": "vite build && electron-builder --mac",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "bmp-js": "^0.1.0",
+    "clsx": "^2.1.1",
+    "electron-squirrel-startup": "^1.0.1",
+    "exif-reader": "^2.0.3",
+    "heic-decode": "^2.1.0",
+    "lucide-react": "^0.563.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "sharp": "^0.34.5"
+  },
+  "optionalDependencies": {
+    "@img/sharp-win32-x64": "^0.34.5",
+    "@rollup/rollup-darwin-arm64": "^4.63.3"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.5",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^44.4.1",
+    "electron-builder": "^26.15.3",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.5.0",
+    "vite": "^7.2.4",
+    "wait-on": "^9.0.3"
+  },
+  "build": {
+    "appId": "com.webpsize.app",
+    "productName": "WebPsize",
+    "copyright": "Copyright © 2026 David Kopal (dakop.cz) - Za pomoci AI vytvořil David Kopal",
+    "afterPack": "scripts/afterPack.cjs",
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "icon": "build/icon.icns",
+      "artifactName": "${productName}-${version}-${arch}.${ext}",
+      "target": [
+        "dmg"
+      ]
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "zip",
+        "portable"
+      ],
+      "icon": "icon.png",
+      "extraFiles": [
+        "README_CZ.txt",
+        "README_EN.txt"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "WebPsize",
+      "artifactName": "WebPsize_Setup.exe",
+      "license": "INSTALLER_LICENSE_WIN.txt"
+    },
+    "directories": {
+      "output": "release_v1.4.5"
+    },
+    "dmg": {
+      "title": "${productName} ${version}",
+      "background": "build/background.tiff",
+      "iconSize": 85,
+      "window": {
+        "width": 540,
+        "height": 380
+      },
+      "contents": [
+        {
+          "x": 130,
+          "y": 190
+        },
+        {
+          "x": 410,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        },
+        {
+          "x": 215,
+          "y": 300,
+          "type": "file",
+          "path": "README_CZ.txt"
+        },
+        {
+          "x": 325,
+          "y": 300,
+          "type": "file",
+          "path": "README_EN.txt"
+        }
+      ]
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json",
+      "!release/**/*"
+    ],
+    "asarUnpack": [
+      "**/node_modules/sharp/**/*",
+      "**/node_modules/@img/**/*"
+    ]
+  }
+}
